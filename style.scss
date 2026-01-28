@@ -1,0 +1,123 @@
+// VARIABLES
+$primary-color: #8b5cf6;
+$secondary-color: #38bdf8;
+$text-color: #e5e7eb;
+$card-bg: rgba(255, 255, 255, 0.10);
+$dark-bg: radial-gradient(circle at top, #0b1c2d, #050b14);
+
+@mixin glow($r, $g, $b) {
+  box-shadow: 0 0 30px rgba($r, $g, $b, 0.6);
+}
+
+
+// RESET
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// BODY
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: $dark-bg;
+  color: $text-color;
+  min-height: 100vh;
+}
+
+// CONTAINER
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+// HERO
+.hero {
+  text-align: center;
+
+  h1, h2, p {
+    color: white;
+  }
+
+  .highlight {
+    color: $primary-color;
+  }
+
+  .tagline {
+    opacity: 0.85;
+  }
+}
+
+// PROFILE IMAGE
+.profile-img {
+  width: 180px;
+  border-radius: 50%;
+  border: 4px solid $primary-color;
+  margin: 30px auto;
+  display: block;
+  @include glow(139, 92, 246);
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// CARD
+.card {
+  background: $card-bg;
+  padding: 26px;
+  border-radius: 18px;
+  margin-top: 30px;
+  backdrop-filter: blur(12px);
+  transition: 0.4s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    @include glow(56, 189, 248);
+  }
+
+  h3 {
+    color: $secondary-color;
+    margin-bottom: 12px;
+  }
+
+  p, span {
+    color: $text-color;
+  }
+}
+
+// SKILLS
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  span {
+    background: rgba($primary-color, 0.25);
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    &:hover {
+      background: rgba($primary-color, 0.5);
+    }
+  }
+}
+
+// PROJECT CARD
+.project-card {
+  border-left: 4px solid $secondary-color;
+}
+
+// FOOTER
+.footer {
+  margin-top: 60px;
+  text-align: center;
+}
+
+// RESPONSIVE
+@media (max-width: 600px) {
+  .profile-img {
+    width: 140px;
+  }
+}
